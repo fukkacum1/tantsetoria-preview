@@ -1,0 +1,39 @@
+name: Publish reviewed landing
+on:
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: Verified preview archive URL
+        required: true
+        type: string
+      sha:
+        description: SHA-256 of the reviewed build
+        required: true
+        type: string
+permissions:
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Fetch reviewed build
+        env:
+          PREVIEW_ORIGIN: ${{ inputs.origin }}
+          EXPECTED_SHA: ${{ inputs.sha }}
+        run: |
+          [[ "$PREVIEW_ORIGIN" =~ ^https://[a-f0-9]+\.app\.lhr\.life/tantsetoria-preview/tantsetoria-pages\.tar\.gz$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{64}$ ]]
+          curl --fail --silent --show-error --retry 2 --max-time 180 --output /tmp/site.tar.gz "$PREVIEW_ORIGIN"
+          echo "$EXPECTED_SHA  /tmp/site.tar.gz" | sha256sum --check
+          mkdir site
+          tar -xzf /tmp/site.tar.gz --no-same-owner --no-same-permissions -C site
+          test -f site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
