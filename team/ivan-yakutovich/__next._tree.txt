@@ -1,0 +1,8 @@
+:HL["/tantsetoria-preview/_next/static/media/02f0959dca2fabe4-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tantsetoria-preview/_next/static/media/630c17af355fa44e-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tantsetoria-preview/_next/static/media/6e67fad4fa881005-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tantsetoria-preview/_next/static/media/7b4afb1d39acebea-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/tantsetoria-preview/_next/static/css/b297bf86cbb991d6.css","style"]
+:HL["/tantsetoria-preview/_next/static/css/02b33284f23fe435.css","style"]
+:HL["/tantsetoria-preview/_next/static/css/bc843b5eb496979c.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"team","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"ivan-yakutovich","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"DshOmgzpQLdk_QHCSfGEO"}
